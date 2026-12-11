@@ -3,117 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080811">
+<meta name="theme-color" content="#080812">
 <meta name="description" content="یک پیام کوتاه برای شما">
 <title>یک پیام برای شما</title>
 <style>
-:root{
-  color-scheme:dark;--white:#f7f5ff;--muted:rgba(247,245,255,.58);
-  --ease:cubic-bezier(.2,.75,.25,1);--spring:cubic-bezier(.18,1.22,.32,1);
-}
+:root{color-scheme:dark;--white:#fbfaff;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.2,1.15,.35,1)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#55516d #090911}
-body{margin:0;min-height:100%;background:#080811;color:var(--white);
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Tahoma,sans-serif;
-  overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#655d82 #090912}
+html.story{scroll-snap-type:y proximity}
+body{margin:0;min-height:100%;overflow-x:hidden;background:#080812;color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit}
-.ambient{position:fixed;inset:-22%;z-index:-5;overflow:hidden;background:#080811}
-.ambient:before,.ambient:after{content:"";position:absolute;inset:-10%;border-radius:50%;filter:blur(70px);will-change:transform}
-.ambient:before{background:
- radial-gradient(ellipse at 18% 24%,rgba(255,45,128,.78),transparent 29%),
- radial-gradient(ellipse at 76% 18%,rgba(83,103,255,.82),transparent 31%),
- radial-gradient(ellipse at 68% 78%,rgba(28,219,196,.65),transparent 30%),
- radial-gradient(ellipse at 24% 80%,rgba(255,145,55,.62),transparent 28%);
- animation:auroraA 22s ease-in-out infinite alternate}
-.ambient:after{background:
- radial-gradient(ellipse at 52% 42%,rgba(165,84,255,.62),transparent 31%),
- radial-gradient(ellipse at 86% 60%,rgba(255,71,157,.35),transparent 26%);
- animation:auroraB 27s ease-in-out infinite alternate}
-.shade{position:fixed;inset:0;z-index:-4;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(8,8,18,.12),rgba(5,5,13,.68) 85%)}
-.grain{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.13;
- background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
-.top-glow{position:fixed;top:-35vh;left:50%;transform:translateX(-50%);width:min(90vw,1000px);height:55vh;border-radius:50%;background:rgba(127,101,255,.12);filter:blur(100px);z-index:-3;pointer-events:none}
-.intro{min-height:100svh;display:grid;place-items:center;padding:30px 24px;text-align:center;position:relative;transition:opacity .7s var(--ease),transform 1s var(--spring),filter .7s ease}
-.intro-content{width:min(900px,100%);animation:introEnter 1.4s var(--spring) both}
-.kicker{display:inline-flex;align-items:center;gap:10px;padding:9px 15px;border:1px solid rgba(255,255,255,.13);border-radius:99px;background:rgba(255,255,255,.055);box-shadow:inset 0 1px rgba(255,255,255,.12);color:rgba(255,255,255,.72);font-size:12px;letter-spacing:.08em;margin-bottom:32px;backdrop-filter:blur(18px)}
-.kicker i{width:7px;height:7px;border-radius:50%;background:#a88cff;box-shadow:0 0 14px #a88cff}
-h1{font-size:clamp(2.5rem,7.6vw,6.6rem);line-height:1.28;letter-spacing:-.055em;font-weight:650;margin:0 auto 42px;text-wrap:balance;text-shadow:0 5px 50px rgba(0,0,0,.18)}
-.gradient-word{background:linear-gradient(100deg,#ffb3d4 5%,#c6b8ff 43%,#8fe9e1 82%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.action{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:14px;min-width:184px;padding:16px 27px;border:1px solid rgba(255,255,255,.3);border-radius:999px;color:#fff;background:linear-gradient(135deg,rgba(255,255,255,.19),rgba(255,255,255,.065));box-shadow:0 12px 45px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.25),0 0 35px rgba(151,123,255,.12);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);cursor:pointer;font-size:15px;font-weight:600;transition:transform .65s var(--spring),box-shadow .45s ease,border-color .4s ease,background .4s ease;overflow:hidden}
-.action:before{content:"";position:absolute;inset:-2px;z-index:-1;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.22) 48%,transparent 72%);transform:translateX(-130%);transition:transform .85s var(--ease)}
-.action:hover{transform:translateY(-4px) scale(1.045);border-color:rgba(255,255,255,.52);box-shadow:0 20px 55px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.32),0 0 48px rgba(151,123,255,.23)}
-.action:hover:before{transform:translateX(130%)}
-.action:active{transform:scale(.94);transition-duration:.15s}
-.action:focus-visible{outline:2px solid #c9bcff;outline-offset:5px}
-.action svg{width:17px;height:17px;transition:transform .55s var(--spring)}
+.aurora{position:fixed;inset:0;z-index:-3;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,#111027 0%,#080812 72%)}
+.orb{position:absolute;width:68vw;height:68vw;max-width:900px;max-height:900px;border-radius:50%;will-change:transform;opacity:.8}
+.orb.one{left:-22%;top:-32%;background:radial-gradient(circle at center,rgba(255,45,139,.56) 0%,rgba(255,45,139,.23) 32%,transparent 69%);animation:floatOne 27s ease-in-out infinite alternate}
+.orb.two{right:-22%;top:-28%;background:radial-gradient(circle at center,rgba(78,105,255,.62) 0%,rgba(78,105,255,.22) 35%,transparent 70%);animation:floatTwo 31s ease-in-out infinite alternate}
+.orb.three{right:-18%;bottom:-38%;background:radial-gradient(circle at center,rgba(35,222,193,.47) 0%,rgba(35,222,193,.18) 35%,transparent 70%);animation:floatThree 25s ease-in-out infinite alternate}
+.orb.four{left:-24%;bottom:-35%;background:radial-gradient(circle at center,rgba(255,147,61,.46) 0%,rgba(255,147,61,.16) 36%,transparent 70%);animation:floatFour 29s ease-in-out infinite alternate}
+.ambient-dim{position:fixed;inset:0;z-index:-2;pointer-events:none;background:rgba(5,5,14,.32)}
+main{position:relative}
+.intro{min-height:100svh;display:grid;place-items:center;padding:32px 22px;text-align:center;transition:opacity .55s ease,transform .7s var(--spring)}
+.intro-inner{width:min(900px,100%);animation:enter .9s var(--spring) both}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:9px 15px;border:1px solid rgba(255,255,255,.16);border-radius:100px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.76);font-size:12px;letter-spacing:.07em;margin-bottom:32px}
+.dot{width:7px;height:7px;border-radius:50%;background:#c1a8ff;box-shadow:0 0 12px #a88cff}
+h1{font-size:clamp(2.6rem,7.8vw,6.6rem);line-height:1.3;letter-spacing:-.055em;font-weight:650;margin:0 auto 42px;text-wrap:balance}
+.gradient{background:linear-gradient(100deg,#ffb1d0 4%,#c9b9ff 48%,#92eee0 94%);background-size:180% 100%;background-position:0 50%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradientShift 9s ease-in-out infinite alternate}
+.action{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:13px;min-width:178px;padding:16px 27px;border:1px solid rgba(255,255,255,.27);border-radius:100px;color:white;background:rgba(255,255,255,.105);box-shadow:0 12px 36px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.18);cursor:pointer;font-size:15px;font-weight:600;transition:transform .35s var(--spring),background .3s ease,border-color .3s ease,box-shadow .3s ease;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.action:hover{transform:translateY(-3px) scale(1.035);background:rgba(255,255,255,.17);border-color:rgba(255,255,255,.48);box-shadow:0 16px 42px rgba(0,0,0,.27),inset 0 1px rgba(255,255,255,.25)}
+.action:active{transform:scale(.96)}
+.action:focus-visible{outline:2px solid #c9baff;outline-offset:5px}
+.action svg{width:17px;height:17px;transition:transform .35s var(--spring)}
 .action:hover svg{transform:translateX(-4px)}
-.intro-note{margin-top:24px;color:rgba(255,255,255,.42);font-size:12px;letter-spacing:.03em}
-.message{display:none;position:relative}
-.message-head{position:fixed;top:0;left:0;right:0;height:2px;z-index:4;background:rgba(255,255,255,.08)}
-.progress{height:100%;width:0;background:linear-gradient(90deg,#ff7db6,#aa91ff,#75e8dc);box-shadow:0 0 16px rgba(180,145,255,.65);transform-origin:right center}
-.chapter{min-height:100svh;display:grid;place-items:center;padding:100px 24px;position:relative;overflow:hidden}
-.chapter:before{content:"";position:absolute;width:min(70vw,650px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(145,111,255,.12),transparent 68%);filter:blur(25px);pointer-events:none}
-.chapter-inner{width:min(920px,100%);text-align:center;position:relative}
-.overline{font-size:12px;color:rgba(255,255,255,.45);letter-spacing:.17em;margin-bottom:32px}
-.headline{font-size:clamp(3rem,9vw,7.7rem);font-weight:650;line-height:1.35;letter-spacing:-.06em;margin:0;text-wrap:balance}
-.message-copy{font-size:clamp(2.25rem,6.6vw,5.3rem);line-height:1.75;font-weight:570;letter-spacing:-.045em;margin:0;text-wrap:balance}
-.soft-gradient{background:linear-gradient(110deg,#fff 5%,#d8ccff 48%,#9debe1 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.reveal{opacity:0;transform:translateY(58px) scale(.94);filter:blur(13px);transition:opacity .95s ease,transform 1.25s var(--spring),filter .9s ease;will-change:transform,opacity,filter}
-.reveal.in{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
-.scroll-cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;color:rgba(255,255,255,.47);font-size:11px;letter-spacing:.13em;white-space:nowrap;animation:cue 2s ease-in-out infinite}
-.mouse{width:22px;height:34px;border:1px solid rgba(255,255,255,.4);border-radius:20px;position:relative}
-.mouse:after{content:"";position:absolute;width:3px;height:6px;border-radius:5px;background:#fff;top:7px;left:50%;transform:translateX(-50%);animation:wheel 1.6s ease-in-out infinite}
-.closing{min-height:95svh}
-.thanks{font-size:clamp(2.5rem,7vw,5.7rem);font-weight:620;letter-spacing:-.05em;margin:0 0 24px}
-.signature{font-size:clamp(1.1rem,2vw,1.35rem);color:rgba(255,255,255,.55);margin:0 0 48px}
-.finish{min-width:150px}
-.final{position:fixed;inset:0;z-index:8;display:grid;place-items:center;visibility:hidden;opacity:0;transform:scale(1.04);background:rgba(7,7,17,.32);backdrop-filter:blur(0);transition:opacity .7s ease,transform 1s var(--spring),visibility .7s,backdrop-filter .7s}
-.final-inner{text-align:center;transform:translateY(35px) scale(.82);opacity:0;transition:transform 1.15s var(--spring),opacity .7s ease}
-.final-title{font-size:clamp(4rem,16vw,11rem);font-weight:700;letter-spacing:-.07em;margin:0;background:linear-gradient(110deg,#fff,#d5c9ff 48%,#9debe1);-webkit-background-clip:text;background-clip:text;color:transparent}
-.final-sub{font-size:13px;color:rgba(255,255,255,.5);margin-top:18px;letter-spacing:.1em}
-body.show-message .intro{opacity:0;transform:scale(1.08) translateY(-30px);filter:blur(18px);pointer-events:none;position:absolute;inset:0;width:100%}
-body.show-message .message{display:block;animation:messageIn 1.25s var(--spring) both}
-body.is-finished .final{visibility:visible;opacity:1;transform:scale(1);backdrop-filter:blur(28px)}
-body.is-finished .final-inner{opacity:1;transform:translateY(0) scale(1)}
-body.is-finished .message{filter:blur(18px);opacity:0;transition:opacity .6s ease,filter .6s ease}
-@keyframes auroraA{0%{transform:translate(-3%,-2%) rotate(-7deg) scale(1)}50%{transform:translate(3%,2%) rotate(5deg) scale(1.08)}100%{transform:translate(-1%,4%) rotate(9deg) scale(1.02)}}
-@keyframes auroraB{0%{transform:translate(4%,2%) rotate(4deg) scale(1.05)}100%{transform:translate(-4%,-3%) rotate(-8deg) scale(1.13)}}
-@keyframes introEnter{0%{opacity:0;transform:translateY(35px) scale(.96);filter:blur(12px)}65%{opacity:1;transform:translateY(-5px) scale(1.012);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes messageIn{0%{opacity:0;transform:translateY(35px) scale(.97);filter:blur(12px)}70%{opacity:1;transform:translateY(-5px) scale(1.008);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes cue{0%,100%{opacity:.55}50%{opacity:1}}
-@keyframes wheel{0%{opacity:0;transform:translate(-50%,0)}35%{opacity:1}100%{opacity:0;transform:translate(-50%,10px)}}
-@media(max-width:600px){.kicker{margin-bottom:26px}.chapter{padding:90px 22px}.chapter:before{width:100vw}.scroll-cue{bottom:25px}.action{min-width:170px}.intro-note{margin-top:20px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+.intro-note{margin-top:22px;color:rgba(255,255,255,.43);font-size:12px}
+.message{display:none}
+.chapter{min-height:100svh;min-height:100svh;display:grid;place-items:center;position:relative;padding:100px 24px;scroll-snap-align:start;isolation:isolate}
+.chapter:before{content:"";position:absolute;z-index:-1;inset:15% 15%;border-radius:50%;background:radial-gradient(ellipse,rgba(154,125,255,.12),transparent 68%);pointer-events:none}
+.content{width:min(940px,100%);text-align:center}
+.chapter-tag{font-size:12px;color:rgba(255,255,255,.48);letter-spacing:.16em;margin:0 0 30px}
+.main-line{font-size:clamp(3rem,9vw,7.4rem);line-height:1.38;font-weight:660;letter-spacing:-.06em;margin:0;text-wrap:balance}
+.message-line{font-size:clamp(2.2rem,6.6vw,5.25rem);line-height:1.75;font-weight:570;letter-spacing:-.045em;margin:0;text-wrap:balance}
+.thanks{font-size:clamp(3rem,8vw,6.5rem);font-weight:640;letter-spacing:-.055em;margin:0 0 18px}
+.signature{font-size:clamp(1.1rem,2vw,1.35rem);color:rgba(255,255,255,.56);margin:0 0 45px}
+.reveal{opacity:0;transform:translate3d(0,38px,0) scale(.97);transition:opacity .65s ease,transform .85s var(--spring);will-change:transform,opacity}
+.reveal.show{opacity:1;transform:translate3d(0,0,0) scale(1)}
+.chapter-tag.reveal{transition-delay:80ms}
+.main-line.reveal,.message-line.reveal{transition-delay:170ms}
+.signature.reveal{transition-delay:100ms}
+.finish.reveal{transition-delay:200ms}
+.scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:rgba(255,255,255,.48);font-size:11px;letter-spacing:.12em;animation:hintFloat 2.2s ease-in-out infinite}
+.mouse{width:21px;height:32px;border:1px solid rgba(255,255,255,.42);border-radius:18px;position:relative}
+.mouse:after{content:"";position:absolute;top:7px;left:50%;width:3px;height:6px;border-radius:4px;background:white;transform:translateX(-50%);animation:wheel 1.5s ease-in-out infinite}
+.progress-track{position:fixed;top:0;left:0;right:0;height:2px;background:rgba(255,255,255,.09);z-index:5;display:none}
+.progress-bar{height:100%;width:100%;background:linear-gradient(90deg,#ff86bb,#ad9aff,#7be6d8);transform:scaleX(0);transform-origin:right center;will-change:transform}
+.final{position:fixed;inset:0;z-index:10;display:grid;place-items:center;visibility:hidden;opacity:0;background:rgba(8,8,18,.72);transition:opacity .55s ease,visibility .55s;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.final-inner{text-align:center;opacity:0;transform:translateY(25px) scale(.9);transition:opacity .65s ease,transform .85s var(--spring)}
+.final-title{font-size:clamp(4rem,16vw,10rem);font-weight:700;letter-spacing:-.07em;margin:0}
+.final-sub{font-size:13px;color:rgba(255,255,255,.52);margin-top:15px}
+body.open .intro{opacity:0;transform:translateY(-20px) scale(.97);pointer-events:none;position:absolute;inset:0;width:100%}
+body.open .message{display:block;animation:enter .7s ease both}
+body.open .progress-track{display:block}
+body.done .final{visibility:visible;opacity:1}
+body.done .final-inner{opacity:1;transform:translateY(0) scale(1)}
+body.done .message{opacity:0;transition:opacity .4s ease}
+@keyframes floatOne{0%{transform:translate3d(-4vw,-3vh,0) scale(1)}100%{transform:translate3d(15vw,12vh,0) scale(1.12)}}
+@keyframes floatTwo{0%{transform:translate3d(5vw,-4vh,0) scale(1.03)}100%{transform:translate3d(-15vw,12vh,0) scale(1.15)}}
+@keyframes floatThree{0%{transform:translate3d(4vw,5vh,0) scale(1)}100%{transform:translate3d(-12vw,-13vh,0) scale(1.14)}}
+@keyframes floatFour{0%{transform:translate3d(-4vw,3vh,0) scale(1.06)}100%{transform:translate3d(13vw,-11vh,0) scale(1.16)}}
+@keyframes gradientShift{0%{background-position:0 50%}100%{background-position:100% 50%}}
+@keyframes enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hintFloat{0%,100%{translate:0 0;opacity:.6}50%{translate:0 6px;opacity:1}}
+@keyframes wheel{0%{opacity:0;transform:translate(-50%,0)}35%{opacity:1}100%{opacity:0;transform:translate(-50%,9px)}}
+@media(max-width:600px){.eyebrow{margin-bottom:26px}.chapter{padding:90px 20px}.scroll-hint{bottom:23px}.action{min-width:165px}.orb{width:105vw;height:105vw;max-width:none;max-height:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}html.story{scroll-snap-type:none}}
 </style>
 </head>
 <body>
-<div class="ambient" aria-hidden="true"></div><div class="shade" aria-hidden="true"></div><div class="top-glow" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+<div class="aurora" aria-hidden="true">
+ <div class="orb one"></div><div class="orb two"></div><div class="orb three"></div><div class="orb four"></div>
+</div>
+<div class="ambient-dim" aria-hidden="true"></div>
 <main>
 <section class="intro" aria-label="شروع پیام">
- <div class="intro-content">
-  <div class="kicker"><i></i><span>یک پیام شخصی</span></div>
-  <h1>من یک پیام<br><span class="gradient-word">برای شما دارم</span></h1>
+ <div class="intro-inner">
+  <div class="eyebrow"><i class="dot"></i><span>یک پیام شخصی</span></div>
+  <h1>من یک پیام<br><span class="gradient">برای شما دارم</span></h1>
   <button class="action" id="openMessage"><span>دیدن پیام</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div class="intro-note">برای دیدن پیام، دکمه را لمس کنید</div>
  </div>
 </section>
 <section class="message" id="message" aria-label="پیام">
- <div class="message-head"><div class="progress" id="progress"></div></div>
+ <div class="progress-track"><div class="progress-bar" id="progress"></div></div>
  <section class="chapter">
-  <div class="chapter-inner">
-   <div class="overline reveal">یک پیام کوتاه</div>
-   <h2 class="headline reveal"><span class="soft-gradient">آقای امیرحسین،</span></h2>
+  <div class="content">
+   <p class="chapter-tag reveal">یک پیام کوتاه</p>
+   <h2 class="main-line reveal"><span class="gradient">آقای امیرحسین،</span></h2>
   </div>
-  <div class="scroll-cue"><span>اسکرول کنید</span><i class="mouse"></i></div>
+  <div class="scroll-hint"><span>اسکرول کنید</span><i class="mouse"></i></div>
  </section>
  <section class="chapter">
-  <div class="chapter-inner">
-   <div class="overline reveal">از صمیم قلب</div>
-   <p class="message-copy reveal">امیدوارم آقای خدایی<br><span class="soft-gradient">بیاد دم خونه‌تون.</span></p>
+  <div class="content">
+   <p class="chapter-tag reveal">از صمیم قلب</p>
+   <p class="message-line reveal">امیدوارم آقای خدایی<br><span class="gradient">بیاد دم خونه‌تون.</span></p>
   </div>
  </section>
- <section class="chapter closing">
-  <div class="chapter-inner">
+ <section class="chapter">
+  <div class="content">
    <p class="thanks reveal">مرسی</p>
    <p class="signature reveal">— دامون</p>
    <button class="action finish reveal" id="finish"><span>تمام</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -121,38 +114,45 @@ body.is-finished .message{filter:blur(18px);opacity:0;transition:opacity .6s eas
  </section>
 </section>
 </main>
-<div class="final" id="final" aria-hidden="true"><div class="final-inner"><h2 class="final-title">تمام.</h2><div class="final-sub">— دامون</div></div></div>
+<div class="final" id="final" aria-hidden="true"><div class="final-inner"><h2 class="final-title"><span class="gradient">تمام.</span></h2><div class="final-sub">— دامون</div></div></div>
 <script>
-const openBtn=document.getElementById('openMessage');
-const finishBtn=document.getElementById('finish');
+const openButton=document.getElementById('openMessage');
+const finishButton=document.getElementById('finish');
 const progress=document.getElementById('progress');
-let opened=false;
-openBtn.addEventListener('click',()=>{
- if(opened)return;opened=true;
- document.body.classList.add('show-message');
- window.scrollTo({top:0,behavior:'instant'});
- setTimeout(()=>document.querySelectorAll('.message .reveal').forEach((el,i)=>{
-  if(el.closest('.chapter')===document.querySelector('.chapter'))setTimeout(()=>el.classList.add('in'),i*130);
- }),380);
-});
-const observer=new IntersectionObserver(entries=>{
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let opened=false,raf=0;
+const revealObserver=new IntersectionObserver(entries=>{
  entries.forEach(entry=>{
-  if(entry.isIntersecting){entry.target.classList.add('in');observer.unobserve(entry.target)}
+  if(entry.isIntersecting){
+   entry.target.classList.add('show');
+   revealObserver.unobserve(entry.target);
+  }
  });
-},{threshold:.22,rootMargin:'0px 0px -5% 0px'});
-document.querySelectorAll('.message .reveal').forEach(el=>observer.observe(el));
+},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(item=>revealObserver.observe(item));
+openButton.addEventListener('click',()=>{
+ if(opened)return;
+ opened=true;
+ document.documentElement.classList.add('story');
+ document.body.classList.add('open');
+ window.scrollTo({top:0,behavior:'auto'});
+ requestAnimationFrame(()=>document.querySelectorAll('.chapter:first-of-type .reveal').forEach(el=>el.classList.add('show')));
+ updateProgress();
+});
 function updateProgress(){
- const area=document.getElementById('message');
- if(!opened||!area.offsetHeight)return;
- const rect=area.getBoundingClientRect();
- const total=area.offsetHeight-window.innerHeight;
- const passed=Math.min(Math.max(-rect.top,0),total);
- progress.style.width=(total>0?passed/total*100:100)+'%';
+ raf=0;
+ if(!opened)return;
+ const root=document.getElementById('message');
+ const max=root.offsetHeight-window.innerHeight;
+ const current=Math.max(0,Math.min(max,-root.getBoundingClientRect().top));
+ progress.style.transform='scaleX('+(max>0?current/max:1)+')';
 }
-window.addEventListener('scroll',updateProgress,{passive:true});
-window.addEventListener('resize',updateProgress);
-finishBtn.addEventListener('click',()=>{
- document.body.classList.add('is-finished');
+window.addEventListener('scroll',()=>{
+ if(!raf)raf=requestAnimationFrame(updateProgress);
+},{passive:true});
+window.addEventListener('resize',updateProgress,{passive:true});
+finishButton.addEventListener('click',()=>{
+ document.body.classList.add('done');
  document.getElementById('final').setAttribute('aria-hidden','false');
 });
 </script>
