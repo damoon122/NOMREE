@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#090a12">
   <title>یک پیام برای شما</title>
   <style>
-    :root { color-scheme: dark; --ink: #f5f5fb; }
+    :root { color-scheme: dark; --ink: #f5f5fb; --spring: cubic-bezier(.22,1.35,.36,1); --smooth: cubic-bezier(.2,.8,.2,1); }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
@@ -26,7 +26,7 @@
     .glass { position: fixed; z-index: -1; inset: 0; background: rgba(5,7,18,.34);
       backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); }
     .screen { min-height: 100svh; display: grid; place-items: center; padding: 32px 22px;
-      transition: opacity .65s ease, transform .8s cubic-bezier(.2,.8,.2,1), filter .7s ease; }
+      transition: opacity .7s var(--smooth), transform 1s var(--spring), filter .7s ease; }
     .intro { text-align: center; }
     .intro h1 { font-size: clamp(2.2rem,7vw,5.3rem); line-height: 1.35; font-weight: 650;
       letter-spacing: -.045em; margin: 0 0 38px; }
@@ -34,17 +34,17 @@
       border-radius: 999px; padding: 16px 31px; font: inherit; font-size: 1.05rem; font-weight: 600;
       background: rgba(255,255,255,.10); box-shadow: 0 12px 40px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.16);
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      transition: transform .25s ease, background .25s ease, box-shadow .25s ease; }
-    .pill:hover { transform: translateY(-3px) scale(1.025); background: rgba(255,255,255,.2);
+      transition: transform .55s var(--spring), background .35s ease, box-shadow .55s var(--spring), border-color .35s ease; }
+    .pill:hover { transform: translateY(-5px) scale(1.045); background: rgba(255,255,255,.2);
       box-shadow: 0 18px 48px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.28); }
-    .pill:active { transform: scale(.97); }
+    .pill:active { transform: scale(.92); transition-duration: .16s; }
     .message { display: none; min-height: 100svh; padding: 13vh 24px 12vh; }
     .message-inner { width: min(760px,100%); margin: 0 auto; text-align: center; }
     .eyebrow { color: rgba(245,245,255,.58); font-size: .92rem; letter-spacing: .04em; margin-bottom: 30px; }
     .line { min-height: 72vh; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 25px; }
-    .reveal { opacity: 0; transform: translateY(48px) scale(.97); filter: blur(12px);
-      transition: opacity 1s cubic-bezier(.2,.8,.2,1), transform 1.15s cubic-bezier(.2,.8,.2,1), filter 1s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    .reveal { opacity: 0; transform: translateY(64px) scale(.88) rotateX(9deg); filter: blur(16px);
+      transition: opacity .85s ease, transform 1.25s var(--spring), filter .9s ease; will-change: opacity, transform, filter; }
+    .reveal.visible { opacity: 1; transform: translateY(0) scale(1) rotateX(0); filter: blur(0); }
     .first { font-size: clamp(2.3rem,7.5vw,5.2rem); font-weight: 680; line-height: 1.4; letter-spacing: -.045em; }
     .rest { font-size: clamp(1.8rem,5.4vw,3.8rem); font-weight: 570; line-height: 1.8; letter-spacing: -.035em; }
     .thanks { font-size: clamp(1.6rem,4vw,2.6rem); font-weight: 550; margin-top: 24px; }
@@ -56,13 +56,14 @@
     .done.visible { opacity: 1; transform: translateY(0); }
     .signature { color: rgba(245,245,255,.64); font-size: 1.15rem; margin-top: 20px; }
     body.show-message .intro { opacity: 0; transform: translateY(-35px) scale(.97); filter: blur(12px); pointer-events: none; position: absolute; }
-    body.show-message .message { display: block; animation: pageIn 1s cubic-bezier(.2,.8,.2,1) both; }
-    body.finished .message-inner { opacity: 0; transform: scale(.97); filter: blur(12px); transition: all .6s ease; }
+    body.show-message .message { display: block; animation: pageIn 1.15s var(--spring) both; }
+    body.finished .message-inner { opacity: 0; transform: scale(.86) translateY(-24px); filter: blur(16px); transition: all .65s var(--smooth); }
     .final-screen { display:none; position:fixed; inset:0; place-items:center; font-size:clamp(4rem,16vw,10rem); font-weight:700; }
-    body.finished .final-screen { display:grid; animation: pageIn .8s ease both; }
+    body.finished .final-screen { display:grid; animation: springPop 1s var(--spring) both; }
     @keyframes hueFlow { to { filter: blur(42px) saturate(1.7) hue-rotate(35deg); } }
     @keyframes drift { from { transform:translate(-2%,-1%) rotate(-5deg) scale(1); } to { transform:translate(2%,2%) rotate(5deg) scale(1.08); } }
-    @keyframes pageIn { from { opacity:0; transform:translateY(25px) scale(.985); filter:blur(10px); } to { opacity:1; transform:translateY(0) scale(1); filter:blur(0); } }
+    @keyframes pageIn { 0% { opacity:0; transform:translateY(38px) scale(.92); filter:blur(14px); } 68% { opacity:1; transform:translateY(-5px) scale(1.015); filter:blur(0); } 100% { opacity:1; transform:translateY(0) scale(1); filter:blur(0); } }
+    @keyframes springPop { 0% { opacity:0; transform:scale(.72); filter:blur(16px); } 65% { opacity:1; transform:scale(1.08); filter:blur(0); } 82% { transform:scale(.97); } 100% { opacity:1; transform:scale(1); } }
     @keyframes bob { 0%,100% { transform:translateY(0); } 50% { transform:translateY(8px); } }
     @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
   </style>
